@@ -1,0 +1,8 @@
+.dotnet/
+.nuget/
+.tmp-tests/
+.work/
+.build-debug*
+.test-output.log
+**/bin/
+**/obj/

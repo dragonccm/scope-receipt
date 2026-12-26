@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "tool": "ScopeReceipt",
+  "toolVersion": "0.1.0",
+  "generatedAt": "2026-12-26T08:17:51.2656525+00:00",
+  "task": "Add a friendly Goodbye method to Greeting",
+  "overallStatus": "pass",
+  "failureReasons": [],
+  "workingTreeStable": true,
+  "repository": {
+    "head": "952e032643f7b7029d668f89dd483e80380804d8",
+    "branch": "master",
+    "baseRef": "HEAD",
+    "baseCommit": "952e032643f7b7029d668f89dd483e80380804d8",
+    "worktreeFingerprint": "sha256:65eea194db030fc22f7d6b602612ea44a85b163602d91d5c3fae60b9c7d8e73b",
+    "worktreeFingerprintAfterChecks": "sha256:65eea194db030fc22f7d6b602612ea44a85b163602d91d5c3fae60b9c7d8e73b",
+    "excludedFromFingerprint": [
+      "artifacts/scopereceipt"
+    ]
+  },
+  "scope": {
+    "allowedPaths": [
+      "src/**",
+      "tests/**"
+    ],
+    "changedFiles": [
+      "src/Greeting.cs"
+    ],
+    "outOfScope": [],
+    "status": "pass"
+  },
+  "checks": [
+    {
+      "name": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 59,
+      "startedAt": "2026-12-26T08:17:50.8021167+00:00",
+      "stdout": "",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false,
+      "error": null
+    },
+    {
+      "name": "greeting-smoke",
+      "command": [
+        "powershell",
+        "-NoProfile",
+        "-NonInteractive",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "tests/smoke.ps1"
+      ],
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 292,
+      "startedAt": "2026-12-26T08:17:50.8624743+00:00",
+      "stdout": "smoke: Hello and Goodbye methods verified\r\n",
+      "stderr": "",
+      "stdoutTruncated": false,
+      "stderrTruncated": false,
+      "error": null
+    }
+  ]
+}
