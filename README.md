@@ -8,7 +8,7 @@
 
 ## Bản demo trực tuyến
 
-**https://scope-receipt.wtfdev.qzz.io** — trang giới thiệu tĩnh được deploy trên Dokploy project `dragonccm` theo yêu cầu trực tiếp của Long. Trang trưng bày bằng chứng thật và cho xem/tải receipt demo tại `/receipt.md`, `/receipt.json`; `/healthz` trả `ok`. Đây là showcase tĩnh, CLI vẫn chạy local. Nguồn trang, script deploy và kiểm chứng ở [ops/README.md](../../ops/README.md) và [ops/verification/2026-12-24-integration.md](../../ops/verification/2026-12-24-integration.md).
+**https://scope-receipt.wtfdev.qzz.io** — trang giới thiệu tĩnh được deploy trên Dokploy project `dragonccm` theo yêu cầu trực tiếp của Long. Trang trưng bày bằng chứng thật và cho xem/tải receipt demo tại `/receipt.md`, `/receipt.json`; `/healthz` trả `ok`. Đây là showcase tĩnh, CLI vẫn chạy local. Repo public này phát hành CLI, test, demo và tài liệu tự chứa; nguồn trang và script deploy thuộc monorepo `SecondLife` của tác giả.
 
 ## Vì sao có công cụ này
 
@@ -47,13 +47,14 @@ tính lại fingerprint ──► receipt.json + receipt.md
 
 ## Chạy nhanh
 
-Yêu cầu đã kiểm chứng trên máy hiện tại: .NET SDK `11.0.100`, Git, Windows PowerShell. Script tự đặt `DOTNET_CLI_HOME` và `NUGET_PACKAGES` trong thư mục dự án.
+Yêu cầu đã kiểm chứng trên máy hiện tại: .NET SDK `11.0.100`, Git, Windows PowerShell. Script tự đặt `DOTNET_CLI_HOME` và `NUGET_PACKAGES` trong thư mục dự án. Chạy các lệnh sau **tại thư mục gốc của repo vừa clone** (nơi có `scripts/`):
 
 ```powershell
-cd projects/scope-receipt
-.\scripts\test.ps1     # build + 10 test, fixture Git nằm trong .tmp-tests rồi tự dọn
-.\scripts\demo.ps1     # build Release + tạo repo demo + run thật + verify, xuất demo/
+.\scripts\test.ps1     # build + 10 test; fixture Git nằm trong .tmp-tests rồi tự dọn
+.\scripts\demo.ps1     # build Release + tạo repo demo + run thật + verify; xuất demo/
 ```
+
+> **Lưu ý:** `demo.ps1` ghi đè hai file đã commit là `demo/receipt.json` và `demo/receipt.md` bằng artifact của lần chạy mới (timestamp, commit fixture và fingerprint thay đổi). Sau demo, `git status` báo hai file này `modified` là bình thường. Muốn trả chúng về bản đã commit để giữ cây làm việc sạch: `git restore -- demo/receipt.json demo/receipt.md`.
 
 Hoặc gọi CLI trực tiếp:
 
@@ -171,6 +172,16 @@ FRESH: receipt matches the current HEAD and worktree
 - Fingerprint trước và sau kiểm chứng: `sha256:65eea194db030fc22f7d6b602612ea44a85b163602d91d5c3fae60b9c7d8e73b`.
 - Check `git diff --check` pass exit 0; check PowerShell smoke xác nhận class có cả `Hello` và `Goodbye`, in `smoke: Hello and Goodbye methods verified`, pass exit 0.
 - Receipt thật nằm tại [demo/receipt.json](demo/receipt.json) và [demo/receipt.md](demo/receipt.md). Script dọn repo tạm, giữ lại artifact trong `demo/`.
+
+### Tái lập từ bản clone công khai — 27/12/2026
+
+Trên bản clone sạch tag `v0.1.0`, chạy trực tiếp tại gốc repo mà không chép mã hay cache từ máy phát triển:
+
+- `.\scripts\test.ps1`: **10/10 pass trong 12.227 ms**.
+- `.\scripts\demo.ps1`: Release build **0 warning, 0 error**; `ScopeReceipt: PASS`; 1 file thay đổi trong phạm vi, 0 ngoài phạm vi; **2/2 check pass**; cây ổn định; `verify` báo **FRESH**.
+- Artifact của lần chạy đó ghi `generatedAt=2026-12-27T02:17:54.2952703Z`, HEAD fixture `0c8c3d414fd432ed15d3cb5c18dcd86dcfd1c591`, fingerprint `sha256:bd80df4f391093fb4b64e8327c4681cb5a0b017597669637511418cd2a852534`. Thời gian test thay đổi nhẹ theo máy và lần chạy; số test pass giữ nguyên.
+
+Chạy lại trên cây làm việc đã áp bản vá tài liệu này (chỉ `README.md` thay đổi, CLI và test giữ nguyên): `.\scripts\test.ps1` → **10/10 pass trong 12.008 ms**; `.\scripts\demo.ps1` → Release **0 warning, 0 error**, `PASS`, **2/2 check**, cây ổn định, `verify` **FRESH**. Sau đó `git restore -- demo/receipt.json demo/receipt.md` trả hai artifact về bản đã commit, chỉ còn `README.md` là file sửa.
 
 ## Cấu trúc
 
